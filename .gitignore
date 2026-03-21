@@ -1,2 +1,4 @@
 .gitignore
 shell
+builtins.o
+main.o
