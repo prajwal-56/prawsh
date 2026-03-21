@@ -16,7 +16,7 @@ int main() {
         fgets( cmd , sizeof(cmd) , stdin);
         
         if(cmd[0] == '\n') continue; // skips empty inputs
-        
+
         cmd[strcspn(cmd, "\n")] = '\0';
 
         char *commands[64];
@@ -41,15 +41,14 @@ int main() {
             if(!is_builtin){
                 int forkPid = fork();
                 if(forkPid == 0){
-
                     execvp(commands[0], commands);
+                } else {
+                   wait(NULL);
+                }
             }
             
-        } else {
-            wait(NULL);
         }
-
-    }
+    
 
     return 0;
 }
