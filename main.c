@@ -3,7 +3,8 @@
 #include<string.h>
 #include<unistd.h>
 #include<sys/wait.h>
-#include<builtins.h>
+#include<stdbool.h>
+#include "builtins.h"
 
 #define PROMPT "prawsh $ "
 
@@ -15,16 +16,7 @@ int main() {
         fgets( cmd , sizeof(cmd) , stdin);
         cmd[strcspn(cmd, "\n")] = '\0';
 
-        // When Exiting
-        if (strcmp(cmd, "exit") == 0) {
-            printf("Alright. Bye !\n Oh..\n And , Incase I don't see you, good afternoon, good evening and good night!\n");
-            exit(0);
-            break;
-        }
-
-        int forkPid = fork();
-        if(forkPid == 0){
-            char *commands[64];
+        char *commands[64];
             char *token = strtok(cmd, " ");
             int i =0;
             for(; token != NULL; i++ ){
@@ -33,7 +25,23 @@ int main() {
             }
             commands[i] = NULL;
 
-            execvp(commands[0], commands);
+            // Check if it's a built-in command 
+            bool is_builtin = false;
+            for(int j = 0; builtins[j].cmd_name != NULL; j++){
+                if(strcmp(commands[0], builtins[j].cmd_name) == 0){
+                    builtins[j].handler();
+                    is_builtin = true;
+                    break;
+                }            
+            }            
+            
+            if(!is_builtin){
+                int forkPid = fork();
+                if(forkPid == 0){
+
+                    execvp(commands[0], commands);
+            }
+            
         } else {
             wait(NULL);
         }
