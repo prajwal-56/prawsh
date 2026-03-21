@@ -14,6 +14,9 @@ int main() {
     while(1){
         printf("%s" , PROMPT);
         fgets( cmd , sizeof(cmd) , stdin);
+        
+        if(cmd[0] == '\n') continue; // skips empty inputs
+        
         cmd[strcspn(cmd, "\n")] = '\0';
 
         char *commands[64];
