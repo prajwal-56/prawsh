@@ -6,7 +6,7 @@ void run_iknowkungfu();
 
 typedef struct {
     char *cmd_name;
-    void (*handler)();
+    void (*handler)(char **); // command handler - the function to execute when the command is called
 } Command;
 
 extern Command builtins[];

@@ -32,7 +32,7 @@ int main() {
             bool is_builtin = false;
             for(int j = 0; builtins[j].cmd_name != NULL; j++){
                 if(strcmp(commands[0], builtins[j].cmd_name) == 0){
-                    builtins[j].handler();
+                    builtins[j].handler(commands);
                     is_builtin = true;
                     break;
                 }            

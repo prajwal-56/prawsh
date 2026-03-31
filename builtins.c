@@ -14,9 +14,14 @@ void run_exit(){
     exit(0);
 }
 
+void change_directory(char **commands){
+    chdir(commands[1]);
+}
+
 Command builtins[] = {
     {"whoami" , run_whoami},
     {"iknowkungfu" , run_iknowkungfu},
     {"exit" , run_exit},
+    {"cd" , change_directory}, 
     {NULL , NULL}
 };
