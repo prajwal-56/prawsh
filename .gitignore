@@ -2,3 +2,4 @@
 shell
 builtins.o
 main.o
+foo/
